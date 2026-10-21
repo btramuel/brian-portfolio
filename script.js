@@ -13,8 +13,11 @@ const PROJECTS = [
     cats: ['security', 'infra'],
     desc: 'An enterprise-style AD environment I can break and fix on purpose: a Windows Server 2025 domain controller and a domain-joined Windows 11 client in VMware Workstation, with an OU structure, users, and security groups modeled on a small company. A PowerShell provisioning script builds the domain and has an optional flag that seeds common misconfigurations to hunt down. Documented with a README and a Mermaid topology diagram so anyone can rebuild it.',
     learned: 'How AD actually fits together (DNS, OUs vs. groups, authentication flow) and how to write lab docs that read like an engineering deliverable.',
-    links: [] // add the repo once it's public
+    links: [
+      { text: 'AD Detection Lab Report', url: 'documents/ad-detection-lab-report.pdf' }
+    ]
   },
+
   {
     title: 'IAM Access-Hygiene Audit',
     stack: 'PowerShell, Active Directory module (RSAT)',
