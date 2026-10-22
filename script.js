@@ -7,8 +7,7 @@ const PROJECTS = [
   {
     title: 'Active Directory Detection Lab',
     stack: 'Windows Server 2025, Active Directory, PowerShell, DNS, VMware Workstation',
-    date: '2025 – now',
-    status: 'In progress',
+    date: 'Oct 2026',
     featured: true,
     cats: ['security', 'infra'],
     desc: 'An enterprise-style AD environment I can break and fix on purpose: a Windows Server 2025 domain controller and a domain-joined Windows 11 client in VMware Workstation, with an OU structure, users, and security groups modeled on a small company. A PowerShell provisioning script builds the domain and has an optional flag that seeds common misconfigurations to hunt down. Documented with a README and a Mermaid topology diagram so anyone can rebuild it.',
