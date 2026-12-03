@@ -16,9 +16,8 @@ const PROJECTS = [
       { text: 'Lab report (PDF)', url: 'documents/ad-detection-lab-report.pdf' }
     ]
   },
-
   {
-    title: 'Capsule Corp Insider-Threat Investigation',
+    title: 'Capsule Corp Insider Threat Investigation',
     stack: 'Active Directory, FTK Imager, Autopsy, Event Viewer, Windows registry, PowerShell',
     date: 'Nov 2026',
     featured: true,
@@ -31,7 +30,7 @@ const PROJECTS = [
   },
 
   {
-    title: 'Session-Fixation-Resistant Authentication',
+    title: 'Session Fixation Resistant Authentication',
     stack: 'Python, Flask, OWASP Session Management, CWE-384',
     date: 'Dec 2026',
     cats: ['security', 'software'],
@@ -41,7 +40,7 @@ const PROJECTS = [
   },
 
   {
-    title: 'IAM Access-Hygiene Audit',
+    title: 'IAM Access Hygiene Audit',
     stack: 'PowerShell, Active Directory module (RSAT)',
     date: 'Aug 2026',
     featured: true,
@@ -61,19 +60,6 @@ const PROJECTS = [
     links: [{ text: 'GitHub', url: 'https://github.com/btramuel/phishing-analyzer' }]
   },
   {
-    title: 'Digital Forensic Examinations',
-    stack: 'Autopsy, The Sleuth Kit, ExifTool, ewfverify, Windows registry',
-    date: 'Fall 2026',
-    featured: true,
-    cats: ['security'],
-    desc: 'Two court-style forensic reports from my graduate forensics course, each answering an investigator\'s questions from E01 disk images. On a seized thumb drive, I carved three deleted photos and used their EXIF and GPS data to tie them to an iPhone 6s and a specific campus building. On a Windows 7 laptop, I rebuilt a suspect\'s timeline from email, IE WebCache history, registry hives, and downloads, including searches for anti-forensics tools and a CCleaner download. Every image was hash-verified and every finding cross-checked with a second toolset.',
-    learned: 'Pinning down time zones before trusting any timestamp, and writing findings so a non-technical reader (or a court) can follow them.',
-    links: [
-      { text: 'Laptop exam (PDF)', url: 'documents/forensics-monarch-laptop-exam.pdf' },
-      { text: 'Thumb drive exam (PDF)', url: 'documents/forensics-thumb-drive-exam.pdf' }
-    ]
-  },
-  {
     title: 'Identity & Access Service',
     stack: 'Node.js, Express, PostgreSQL, Prisma, JWT, bcrypt, Zod',
     date: 'Jan 2026',
@@ -88,17 +74,6 @@ const PROJECTS = [
     cats: ['software', 'security'],
     desc: 'Full-stack library system built with a team of five, where I wrote most of the backend. Users register, browse the catalog, and borrow or return books. JWT auth with an admin-only middleware layer, bcrypt hashing with an enforced password policy, and deactivated accounts blocked at login. Borrowing and returning run inside database transactions with rollback, so a failed checkout never leaves inventory counts out of sync. Also enforces a 3-book limit and supports pagination, genre filters, and sorting.',
     links: [{ text: 'GitHub', url: 'https://github.com/ssuther6-ops/ITIS3300-Panthers' }]
-  },
-  {
-    title: 'Applied Cryptography Labs',
-    stack: 'Python, CyberChef, AES, HMAC, RSA, Diffie-Hellman',
-    date: 'Fall 2026',
-    cats: ['security', 'software'],
-    desc: 'Hands-on labs from my graduate security course. I wrote a length-extension attack that forges a valid token against SHA256(secret || message), then showed the same forgery fails against HMAC. I also built a stateful man-in-the-middle interceptor where Mallory decrypts and rewrites a message in transit, and worked through which encrypt-and-MAC schemes actually give confidentiality and integrity, plus RSA, Diffie-Hellman, and salted password KDFs.',
-    links: [
-      { text: 'Length-extension attack', url: 'https://github.com/btramuel/LabHM_LengthExtension' },
-      { text: 'MITM interceptor', url: 'https://github.com/btramuel/Lab04Final_Interceptor' }
-    ]
   },
   {
     title: 'Proton VPN Usability Study',
