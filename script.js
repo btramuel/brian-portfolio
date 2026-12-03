@@ -10,7 +10,7 @@ const PROJECTS = [
     date: 'Oct 2026',
     featured: true,
     cats: ['security', 'infra'],
-    desc: 'An enterprise-style AD environment I can break and fix on purpose: a Windows Server 2025 domain controller and a domain-joined Windows 11 client, with OUs, users, groups, and a password-policy GPO modeled on a small company. A PowerShell script provisions the whole domain and can optionally seed common misconfigurations. I put Sysmon on both endpoints, stood up a Wazuh SIEM from scratch, then ran a Kerberoasting attack from Kali and caught it with a custom detection rule I wrote (level 12, mapped to MITRE T1558.003).',
+    desc: 'An enterprise style AD environment I can break and fix on purpose: a Windows Server 2025 domain controller and a domain-joined Windows 11 client, with OUs, users, groups, and a password-policy GPO modeled on a small company. A PowerShell script provisions the whole domain and can optionally seed common misconfigurations. I put Sysmon on both endpoints, stood up a Wazuh SIEM from scratch, then ran a Kerberoasting attack from Kali and caught it with a custom detection rule I wrote (level 12, mapped to MITRE T1558.003).',
     learned: 'Default logging misses a lot. Seeing the attack in raw events first, then turning that into a rule, taught me more about detection than any reading did.',
     links: [
       { text: 'Lab report (PDF)', url: 'documents/ad-detection-lab-report.pdf' }
@@ -22,13 +22,12 @@ const PROJECTS = [
     date: 'Nov 2026',
     featured: true,
     cats: ['security', 'infra'],
-    desc: 'My graduate forensics project, where I built the crime scene and then worked it. On top of my AD lab I staged an account-takeover case at a fictional company: payroll banking info changed under one employee\'s account, but by someone else. From a workstation E01 image and the domain controller\'s Security log, I traced a help desk password reset (Event 4724) to an interactive logon on the tech\'s own machine, a profile created the same minute, a USB drive, a Discord exfil, and a CCleaner wipe. Delivered as a 13-page examiner report with a chain-of-custody record.',
+    desc: 'My graduate forensics project, where I built the crime scene and then worked it. On top of my AD lab I staged an account takeover case at a fictional company: payroll banking info changed under one employee\'s account, but by someone else. From a workstation E01 image and the domain controller\'s Security log, I traced a help desk password reset (Event 4724) to an interactive logon on the tech\'s own machine, a profile created the same minute, a USB drive, a Discord exfil, and a CCleaner wipe. Delivered as a 13-page examiner report with a chain-of-custody record.',
     learned: 'The log blamed the wrong person. Proving who was actually at the keyboard meant tying the reset, the logon, and the profile creation together on one timeline.',
     links: [
       { text: 'Examiner report (PDF)', url: 'documents/capsule-corp-insider-threat-report.pdf' }
     ]
   },
-
   {
     title: 'Session Fixation Resistant Authentication',
     stack: 'Python, Flask, OWASP Session Management, CWE-384',
@@ -38,7 +37,6 @@ const PROJECTS = [
     learned: 'Cookie flags and fingerprinting are nice layers, but without rotating the session ID on login none of it matters.',
     links: [{ text: 'GitHub', url: 'https://github.com/cameronpbentley/itis6200-group2-session-fixation-lab' }]
   },
-
   {
     title: 'IAM Access Hygiene Audit',
     stack: 'PowerShell, Active Directory module (RSAT)',
@@ -64,7 +62,7 @@ const PROJECTS = [
     stack: 'Node.js, Express, PostgreSQL, Prisma, JWT, bcrypt, Zod',
     date: 'Jan 2026',
     cats: ['security', 'software'],
-    desc: 'A REST API for identity and access management with registration, login, and role-based permissions. Passwords hashed with bcrypt, JWTs issued on login, Zod input validation, and rate limiting on the login route to slow down brute-force attempts.',
+    desc: 'A REST API for identity and access management with registration, login, and role based permissions. Passwords hashed with bcrypt, JWTs issued on login, Zod input validation, and rate limiting on the login route to slow down brute-force attempts.',
     links: [{ text: 'GitHub', url: 'https://github.com/btramuel/identity-access-service' }]
   },
   {
@@ -80,7 +78,7 @@ const PROJECTS = [
     stack: 'Moderated think-aloud testing, SEQ, SUS',
     date: '2026',
     cats: ['ux', 'security'],
-    desc: 'Four-person usability study of Proton VPN with 12 participants ranging from first-time to experienced VPN users. Across six tasks, the kill switch was the clear problem: lowest SEQ score, most errors, and slowest time, and several people who turned it on still could not say what it did. Our main takeaway was the gap between feeling secure (green banner, lock icon) and actually being protected.',
+    desc: 'Four-person usability study of Proton VPN with 12 participants ranging from first time to experienced VPN users. Across six tasks, the kill switch was the clear problem: lowest SEQ score, most errors, and slowest time, and several people who turned it on still could not say what it did. Our main takeaway was the gap between feeling secure (green banner, lock icon) and actually being protected.',
     links: [{ text: 'Report (PDF)', url: 'documents/proton-vpn-usability-study.pdf' }]
   },
   {
