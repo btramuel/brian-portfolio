@@ -6,15 +6,38 @@
 const PROJECTS = [
   {
     title: 'Active Directory Detection Lab',
-    stack: 'Windows Server 2025, Active Directory, PowerShell, DNS, VMware Workstation',
+    stack: 'Windows Server 2025, Active Directory, PowerShell, Sysmon, Wazuh, Kali Linux, VMware Workstation',
     date: 'Oct 2026',
     featured: true,
     cats: ['security', 'infra'],
-    desc: 'An enterprise-style AD environment I can break and fix on purpose: a Windows Server 2025 domain controller and a domain-joined Windows 11 client in VMware Workstation, with an OU structure, users, and security groups modeled on a small company. A PowerShell provisioning script builds the domain and has an optional flag that seeds common misconfigurations to hunt down. Documented with a README and a Mermaid topology diagram so anyone can rebuild it.',
-    learned: 'How AD actually fits together (DNS, OUs vs. groups, authentication flow) and how to write lab docs that read like an engineering deliverable.',
+    desc: 'An enterprise-style AD environment I can break and fix on purpose: a Windows Server 2025 domain controller and a domain-joined Windows 11 client, with OUs, users, groups, and a password-policy GPO modeled on a small company. A PowerShell script provisions the whole domain and can optionally seed common misconfigurations. I put Sysmon on both endpoints, stood up a Wazuh SIEM from scratch, then ran a Kerberoasting attack from Kali and caught it with a custom detection rule I wrote (level 12, mapped to MITRE T1558.003).',
+    learned: 'Default logging misses a lot. Seeing the attack in raw events first, then turning that into a rule, taught me more about detection than any reading did.',
     links: [
-      { text: 'AD Detection Lab Report', url: 'documents/ad-detection-lab-report.pdf' }
+      { text: 'Lab report (PDF)', url: 'documents/ad-detection-lab-report.pdf' }
     ]
+  },
+
+  {
+    title: 'Capsule Corp Insider-Threat Investigation',
+    stack: 'Active Directory, FTK Imager, Autopsy, Event Viewer, Windows registry, PowerShell',
+    date: 'Nov 2026',
+    featured: true,
+    cats: ['security', 'infra'],
+    desc: 'My graduate forensics project, where I built the crime scene and then worked it. On top of my AD lab I staged an account-takeover case at a fictional company: payroll banking info changed under one employee\'s account, but by someone else. From a workstation E01 image and the domain controller\'s Security log, I traced a help desk password reset (Event 4724) to an interactive logon on the tech\'s own machine, a profile created the same minute, a USB drive, a Discord exfil, and a CCleaner wipe. Delivered as a 13-page examiner report with a chain-of-custody record.',
+    learned: 'The log blamed the wrong person. Proving who was actually at the keyboard meant tying the reset, the logon, and the profile creation together on one timeline.',
+    links: [
+      { text: 'Examiner report (PDF)', url: 'documents/capsule-corp-insider-threat-report.pdf' }
+    ]
+  },
+
+  {
+    title: 'Session-Fixation-Resistant Authentication',
+    stack: 'Python, Flask, OWASP Session Management, CWE-384',
+    date: 'Dec 2026',
+    cats: ['security', 'software'],
+    desc: 'Group project for my grad security course: a Flask login app that runs in three modes (broken, partial, secure) to show exactly which controls stop session fixation. Partial mode hardens cookies and blocks URL session IDs but skips regenerating the ID on login, and a planted cookie still gets in. Secure mode rotates the ID and blocks everything. I built the stepped-down re-verification flow (a changed User-Agent drops you to a password check instead of a lockout, with a 3-attempt limit) and the automated URL-planting attack test.',
+    learned: 'Cookie flags and fingerprinting are nice layers, but without rotating the session ID on login none of it matters.',
+    links: [{ text: 'GitHub', url: 'https://github.com/cameronpbentley/itis6200-group2-session-fixation-lab' }]
   },
 
   {
@@ -95,19 +118,19 @@ const PROJECTS = [
   },
   {
     title: 'Rust Battleship',
-    stack: 'Rust, networking',
-    date: 'Fall 2026',
-    status: 'In progress',
-    cats: ['software'],
-    desc: 'Online two-player Battleship built in Rust with a team of four for ITCS 5102. We picked Rust for its memory safety and its growing use in security tooling. Final presentation is November 16.',
+    stack: 'Rust, WebSocket (tungstenite), serde, HTML/CSS/JS client',
+    date: 'Nov 2026',
+    cats: ['software', 'security'],
+    desc: 'Online two-player Battleship built in Rust with a team of four. The server owns both boards and only ever sends each player a masked view, so there is nothing to cheat with by sniffing traffic. I wrote the match logic, the message protocol, and the test client: a load test (25 simultaneous matches, zero failures) and a fuzzer that threw 4,000+ malformed inputs at the parser and server without a single crash or leaked ship.',
+    learned: 'The load test caught a race condition where concurrent saves lost match history. Rust\'s borrow checker protects memory, not files, so a mutex fixed it.',
     links: [{ text: 'GitHub', url: 'https://github.com/btramuel/Rust-BattleShip' }]
   },
   {
     title: 'Server Migration to Azure',
-    stack: 'Azure, VMware',
+    stack: 'Azure, VMware vCenter, Rubrik',
     date: 'Aug 2024',
     cats: ['cloud', 'infra'],
-    desc: 'Part of my Mecklenburg County internship: moved physical servers to Azure with secure data transfer, retired the old hardware properly, and documented the new setup.',
+    desc: 'Part of my Mecklenburg County internship: decommissioned physical servers and drives, migrated their data to Azure, and logged every retired asset (serial, product number, brand) so inventory stayed accurate.',
     links: []
   },
   {
